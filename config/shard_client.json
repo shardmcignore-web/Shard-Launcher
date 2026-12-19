@@ -1,0 +1,42 @@
+{
+  "launcher_name": "Shard Launcher",
+  "client_name": "Shard Client",
+  "version": "0.1.0",
+  "theme_file": "config/colors.json",
+  "mods_file": "config/mods.json",
+  "home_screen": {
+    "style": "volt_plus_minimal",
+    "show_3d_skin_preview": true,
+    "show_cape_preview": true,
+    "allow_rotate_character": true,
+    "buttons": {
+      "change_skin": true,
+      "change_cape": true,
+      "switch_account": true,
+      "open_shard_client_mods": true,
+      "power_mode_toggle": true,
+      "ram_selector": true,
+      "play": true
+    },
+    "skin_cape_sources": ["microsoft", "ely.by", "local_png"]
+  },
+  "auth_providers": ["microsoft", "ely.by", "local"],
+  "ram_presets_gb": [2, 3, 4, 5, 6, 7, 8, 9, 12, 16],
+  "power_modes": ["performance", "battery"],
+  "downloads": {
+    "pc": {
+      "platform": "windows-x64",
+      "artifact": "ShardLauncher-windows-x64.exe"
+    },
+    "android": [
+      {
+        "abi": "arm64-v8a",
+        "artifact": "ShardLauncher-android-arm64-v8a.apk"
+      },
+      {
+        "abi": "armeabi-v7a",
+        "artifact": "ShardLauncher-android-armeabi-v7a.apk"
+      }
+    ]
+  }
+}
