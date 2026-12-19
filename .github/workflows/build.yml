@@ -1,0 +1,33 @@
+name: Build Shard Launcher (Phase 1)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libcurl4-openssl-dev
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Run smoke test
+        run: ./build/launcher_cli
+
+      - name: Upload Linux binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: launcher_cli-linux
+          path: build/launcher_cli
