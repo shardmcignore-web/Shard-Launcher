@@ -1,0 +1,26 @@
+{
+  "active_theme": "dark_bw",
+  "font_size": 14,
+  "corner_radius": 8,
+  "background_opacity": 0.96,
+  "themes": {
+    "dark_bw": {
+      "background": "#0D0D0D",
+      "surface": "#1A1A1A",
+      "border": "#FFFFFF",
+      "text_primary": "#FFFFFF",
+      "text_muted": "#9E9E9E",
+      "accent": "#FFFFFF",
+      "accent_text": "#000000"
+    },
+    "light_bw": {
+      "background": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "border": "#111111",
+      "text_primary": "#111111",
+      "text_muted": "#5C5C5C",
+      "accent": "#000000",
+      "accent_text": "#FFFFFF"
+    }
+  }
+}
