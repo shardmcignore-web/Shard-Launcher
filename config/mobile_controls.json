@@ -1,0 +1,23 @@
+{
+  "profile_name": "Shard Default PvP",
+  "movement_mode": "joystick",
+  "global_opacity": 0.65,
+  "global_scale": 1.0,
+  "haptic_feedback": true,
+  "allow_edit_in_game": true,
+  "buttons": [
+    { "id": "attack",    "label": "ATK",  "key": "MOUSE_LEFT",  "x": 0.86, "y": 0.56, "size": 72 },
+    { "id": "use",       "label": "USE",  "key": "MOUSE_RIGHT", "x": 0.74, "y": 0.66, "size": 64 },
+    { "id": "jump",      "label": "JMP",  "key": "SPACE",       "x": 0.88, "y": 0.78, "size": 68 },
+    { "id": "sneak",     "label": "SNK",  "key": "LEFT_SHIFT",  "x": 0.74, "y": 0.82, "size": 58, "toggle": true },
+    { "id": "sprint",    "label": "SPR",  "key": "LEFT_CTRL",   "x": 0.14, "y": 0.44, "size": 54, "toggle": true },
+    { "id": "inventory", "label": "INV",  "key": "E",           "x": 0.90, "y": 0.34, "size": 52 },
+    { "id": "drop",      "label": "Q",    "key": "Q",           "x": 0.80, "y": 0.34, "size": 48 },
+    { "id": "offhand",   "label": "F",    "key": "F",           "x": 0.68, "y": 0.48, "size": 48 },
+    { "id": "chat",      "label": "CHAT", "key": "T",           "x": 0.50, "y": 0.08, "size": 46 },
+    { "id": "f3",        "label": "F3",   "key": "F3",          "x": 0.08, "y": 0.12, "size": 44 },
+    { "id": "f5",        "label": "F5",   "key": "F5",          "x": 0.18, "y": 0.12, "size": 44 },
+    { "id": "tab",       "label": "TAB",  "key": "TAB",         "x": 0.28, "y": 0.12, "size": 44 },
+    { "id": "esc",       "label": "ESC",  "key": "ESCAPE",      "x": 0.92, "y": 0.12, "size": 46 }
+  ]
+}
