@@ -16,7 +16,7 @@ FetchContent_MakeAvailable(nlohmann_json)
 find_package(CURL REQUIRED)
 
 add_library(launcher_core STATIC
-    core/src/version_manifest.cpp
+    src/version_manifest.cpp
 )
 target_include_directories(launcher_core PUBLIC core/include)
 target_link_libraries(launcher_core PUBLIC
@@ -25,6 +25,6 @@ target_link_libraries(launcher_core PUBLIC
 )
 
 add_executable(launcher_cli
-    core/src/main.cpp
+    src/main.cpp
 )
 target_link_libraries(launcher_cli PRIVATE launcher_core)
