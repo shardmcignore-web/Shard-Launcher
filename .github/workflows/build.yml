@@ -1,4 +1,4 @@
-name: Build Shard Launcher (Phase 1)
+name: Build Shard Launcher
 
 on:
   push:
@@ -29,5 +29,32 @@ jobs:
       - name: Upload Linux binary
         uses: actions/upload-artifact@v4
         with:
-          name: launcher_cli-linux
+          name: ShardLauncher-linux-x64
           path: build/launcher_cli
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install libcurl (x64-windows)
+        shell: pwsh
+        run: |
+          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install curl:x64-windows
+
+      - name: Configure
+        shell: pwsh
+        run: cmake -S . -B build -A x64 -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Upload Windows .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShardLauncher-windows-x64
+          path: |
+            build/Release/*.exe
+            build/Release/*.dll
+
