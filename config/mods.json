@@ -1,0 +1,37 @@
+{
+  "loader": "fabric",
+  "source": "modrinth",
+  "categories": {
+    "core": [
+      { "slug": "fabric-api", "name": "Fabric API", "enabled": true, "required": true },
+      { "slug": "cloth-config", "name": "Cloth Config API", "enabled": true, "required": true },
+      { "slug": "modmenu", "name": "Mod Menu", "enabled": true, "required": false }
+    ],
+    "performance": [
+      { "slug": "sodium", "name": "Sodium", "enabled": true },
+      { "slug": "sodium-extra", "name": "Sodium Extra", "enabled": true },
+      { "slug": "reeses-sodium-options", "name": "Reese's Sodium Options", "enabled": true },
+      { "slug": "lithium", "name": "Lithium", "enabled": true },
+      { "slug": "ferrite-core", "name": "FerriteCore", "enabled": true },
+      { "slug": "immediatelyfast", "name": "ImmediatelyFast", "enabled": true },
+      { "slug": "entityculling", "name": "Entity Culling", "enabled": true },
+      { "slug": "modernfix", "name": "ModernFix", "enabled": true },
+      { "slug": "krypton", "name": "Krypton", "enabled": true },
+      { "slug": "moreculling", "name": "More Culling", "enabled": true },
+      { "slug": "dynamic-fps", "name": "Dynamic FPS", "enabled": true }
+    ],
+    "hud_and_pvp": [
+      { "slug": "axolotlclient", "name": "AxolotlClient (FPS, CPS, Keystrokes, Ping, Coords, Toggle Sprint)", "enabled": true },
+      { "slug": "durability-viewer-updated", "name": "Durability Viewer Updated (Armor & Tools)", "enabled": true },
+      { "slug": "appleskin", "name": "AppleSkin (Hunger & Saturation HUD)", "enabled": true },
+      { "slug": "zoomify", "name": "Zoomify", "enabled": true },
+      { "slug": "gamma-utils", "name": "Gamma Utils (Fullbright)", "enabled": true }
+    ],
+    "visuals": [
+      { "slug": "motionblur-plus", "name": "MotionBlur Plus", "enabled": false }
+    ],
+    "skins_and_capes": [
+      { "slug": "customskinloader", "name": "CustomSkinLoader (Local Skins & Capes)", "enabled": true }
+    ]
+  }
+}
