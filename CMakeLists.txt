@@ -19,6 +19,7 @@ add_library(launcher_core STATIC
     src/version_manifest.cpp
     src/launch_config.cpp
     src/auth.cpp
+    src/mod_manager.cpp
 )
 target_include_directories(launcher_core PUBLIC core/include)
 target_link_libraries(launcher_core PUBLIC
