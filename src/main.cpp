@@ -1,3 +1,4 @@
+#include "auth.hpp"
 #include "launch_config.hpp"
 #include "version_manifest.hpp"
 
@@ -25,11 +26,25 @@ int main() {
         }
         std::cout << '\n';
 
-        // Test Performance Mode (6 GB chosen on a 16 GB PC)
+        // Test Local login
+        const auto local = mc::create_local_session("ShardPlayer");
+        std::cout << "\nAuth [" << mc::auth_provider_name(local.provider) << "]: "
+                  << local.username << " (" << local.uuid << ")\n";
+
+        // Test Ely.by authlib-injector flag (skins & capes)
+        mc::AccountSession ely;
+        ely.provider = mc::AuthProvider::ElyBy;
+        ely.username = "ShardPlayer";
+        std::cout << "Auth [" << mc::auth_provider_name(ely.provider) << "] flag: "
+                  << mc::build_auth_jvm_flag(ely, "libs/authlib-injector.jar") << '\n';
+
+        std::cout << "Auth [" << mc::auth_provider_name(mc::AuthProvider::Microsoft)
+                  << "]: ready for OAuth2 Device Code\n";
+
+        // Test Power modes
         const mc::LaunchConfig perf{6, mc::PowerMode::Performance};
         print_flags("Performance Mode (6 GB on 16 GB system)", mc::build_jvm_args(perf, 16));
 
-        // Test Battery Mode (8 GB requested on an 8 GB device -> safely clamped to 6 GB)
         const mc::LaunchConfig batt{8, mc::PowerMode::Battery};
         print_flags("Battery Mode (8 GB requested on 8 GB system)", mc::build_jvm_args(batt, 8));
     } catch (const std::exception& e) {
