@@ -1,0 +1,36 @@
+name: Build Shard Launcher APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APKs (arm64-v8a & armeabi-v7a)
+        working-directory: config/android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Android APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShardLauncher-Android-APKs
+          path: config/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
