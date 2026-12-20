@@ -1,0 +1,12 @@
+{
+  "default_enabled": [
+    {
+      "name": "ShardMc_'s Best Private SMP Texture Pack",
+      "filename": "§4ShardMc_'s §2Private Texture Pack.zip",
+      "pack_format": 97,
+      "author": "ShardMc_",
+      "enabled_by_default": true,
+      "path": "resourcepacks/§4ShardMc_'s §2Private Texture Pack.zip"
+    }
+  ]
+}
