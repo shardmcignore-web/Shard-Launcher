@@ -1,5 +1,6 @@
 #include "auth.hpp"
 #include "launch_config.hpp"
+#include "mod_manager.hpp"
 #include "version_manifest.hpp"
 
 #include <curl/curl.h>
@@ -26,12 +27,10 @@ int main() {
         }
         std::cout << '\n';
 
-        // Test Local login
         const auto local = mc::create_local_session("ShardPlayer");
         std::cout << "\nAuth [" << mc::auth_provider_name(local.provider) << "]: "
                   << local.username << " (" << local.uuid << ")\n";
 
-        // Test Ely.by authlib-injector flag (skins & capes)
         mc::AccountSession ely;
         ely.provider = mc::AuthProvider::ElyBy;
         ely.username = "ShardPlayer";
@@ -41,12 +40,24 @@ int main() {
         std::cout << "Auth [" << mc::auth_provider_name(mc::AuthProvider::Microsoft)
                   << "]: ready for OAuth2 Device Code\n";
 
-        // Test Power modes
         const mc::LaunchConfig perf{6, mc::PowerMode::Performance};
         print_flags("Performance Mode (6 GB on 16 GB system)", mc::build_jvm_args(perf, 16));
 
         const mc::LaunchConfig batt{8, mc::PowerMode::Battery};
         print_flags("Battery Mode (8 GB requested on 8 GB system)", mc::build_jvm_args(batt, 8));
+
+        // Load Shard Client mods from config/mods.json
+        const auto mods = mc::load_mods_config("config/mods.json");
+        int enabled_count = 0;
+        std::cout << "\nShard Client Mods (for MC " << latest.id << "):\n";
+        for (const auto& mod : mods) {
+            if (mod.enabled) {
+                ++enabled_count;
+                std::cout << "  [ON]  " << mod.name << " -> "
+                          << mc::build_modrinth_versions_url(mod.slug, latest.id) << '\n';
+            }
+        }
+        std::cout << "Total enabled mods: " << enabled_count << " / " << mods.size() << '\n';
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << '\n';
         curl_global_cleanup();
